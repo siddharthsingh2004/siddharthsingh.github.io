@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Siddharth Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== DESIGN TOKENS ===================== */
+    :root {
+      --color-bg:        #fafafa;
+      --color-surface:   #ffffff;
+      --color-border:    #e8e8e8;
+      --color-text:      #1a1a1a;
+      --color-muted:     #666666;
+      --color-accent:    #2563eb;
+      --color-accent-bg: #eff6ff;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius: 16px;
+      --transition: 0.22s ease;
+      --card-width: 420px;
+      --card-height: 540px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-back {
+      font-size: 14px;
+      color: var(--color-muted);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-back:hover { color: var(--color-text); }
+
+    /* ===================== PAGE HEADER ===================== */
+    .page-header {
+      padding: 72px 48px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--color-muted);
+      font-size: 16px;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ===================== CAROUSEL WRAPPER ===================== */
+    .carousel-section {
+      position: relative;
+      padding: 0 0 80px;
+    }
+
+    .carousel-outer {
+      position: relative;
+    }
+
+    /* Track — horizontally scrollable, snapping */
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-top: 8px;
+      padding-bottom: 24px;
+      padding-right: 48px;
+      /* padding-left set dynamically by JS to align with page header */
+      padding-left: 48px;
+      -webkit-overflow-scrolling: touch;
+      /* hide scrollbar */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    /* ===================== CAROUSEL CARD ===================== */
+    .carousel-card {
+      flex: 0 0 var(--card-width);
+      height: var(--card-height);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      scroll-snap-align: start;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    .carousel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+
+    .card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .carousel-card:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    /* Gradient overlay */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.0) 30%,
+        rgba(0,0,0,0.55) 60%,
+        rgba(0,0,0,0.88) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 28px 32px;
+      gap: 8px;
+    }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.70);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.80);
+      line-height: 1.55;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-cta {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      opacity: 0.85;
+      transition: opacity var(--transition);
+    }
+    .carousel-card:hover .card-cta { opacity: 1; }
+
+    .card-cta::after {
+      content: '→';
+      transition: transform var(--transition);
+    }
+    .carousel-card:hover .card-cta::after { transform: translateX(4px); }
+
+    /* ===================== ARROWS ===================== */
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--color-text);
+      transition: all var(--transition);
+      line-height: 1;
+      padding: 0;
+    }
+
+    .arrow-btn:hover {
+      background: var(--color-text);
+      color: #fff;
+      border-color: var(--color-text);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.20);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .arrow-left  { left: 12px; }
+    .arrow-right { right: 12px; }
+
+    /* ===================== DOTS ===================== */
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 48px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.22s ease;
+    }
+
+    .dot.active {
+      background: var(--color-accent);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    .footer-text a {
+      color: var(--color-muted);
+      transition: color var(--transition);
+    }
+    .footer-text a:hover { color: var(--color-text); }
+
+    /* ===================== LIQUID GLASS ===================== */
+    .lg-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      isolation: isolate;
+      font-family: var(--font-sans);
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .lg-btn:hover  { transform: scale(1.05); opacity: 1; }
+    .lg-btn:active { transform: scale(0.97); }
+    .lg-glass {
+      position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+      backdrop-filter: url("#lg-filter");
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.26);
+      pointer-events: none; z-index: 0;
+    }
+    .lg-rim {
+      position: absolute; inset: 0; border-radius: inherit;
+      box-shadow:
+        inset 0  1px 0    rgba(255,255,255,0.95),
+        inset 0 -1px 0    rgba(0,0,0,0.10),
+        inset  1px 0 0    rgba(255,255,255,0.75),
+        inset -1px 0 0    rgba(255,255,255,0.55),
+        inset 0 0 6px 4px rgba(255,255,255,0.12),
+        0 2px 14px rgba(0,0,0,0.09),
+        0 0 0 0.5px rgba(0,0,0,0.07);
+      pointer-events: none; z-index: 1;
+    }
+    .lg-content { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; }
+    .lg-nav { padding: 5px 15px; font-size: 14px; font-weight: 500; color: var(--color-text); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0 20px; }
+      .page-header { padding: 48px 20px 32px; }
+      .carousel-track { padding: 8px 20px 20px; padding-left: 20px; gap: 14px; }
+      :root { --card-width: 300px; --card-height: 420px; }
+      .dots-row { padding: 0 20px; }
+      .arrow-left { left: 4px; }
+      .arrow-right { right: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+  <defs>
+    <filter id="lg-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06 0.06" numOctaves="1" seed="2" result="turbulence"/>
+      <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="40" xChannelSelector="R" yChannelSelector="B" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="3" result="finalBlur"/>
+      <feComposite in="finalBlur" in2="finalBlur" operator="over"/>
+    </filter>
+  </defs>
+</svg>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="lg-btn lg-nav">
+      <div class="lg-glass"></div>
+      <div class="lg-rim"></div>
+      <span class="lg-content">← Back to portfolio</span>
+    </a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <p class="section-label">Portfolio</p>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-subtitle">Research, machine learning, data engineering, and data journalism — from coursework, labs, and clubs at UCLA.</p>
+</div>
+
+<div class="carousel-section">
+  <div class="carousel-outer">
+    <!-- Left Arrow -->
+    <button class="arrow-btn arrow-left" id="arrowLeft" aria-label="Previous">&#8592;</button>
+
+    <!-- Cards Track -->
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- 1. Stroke Assessment -->
+      <a class="carousel-card" href="stroke-assessment.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=840&h=1080&fit=crop&auto=format" alt="Neural network brain scan" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Deep Learning · Clinical AI</span>
+          <h3 class="card-title">Automated Stroke Assessment · UCLA Bionics Lab</h3>
+          <p class="card-desc">CNN, LSTM & cGAN augmentation pipelines on 10,000+ FMA-labeled sensor samples — improving accuracy 30% toward a research publication.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 2. NLP Mortality -->
+      <a class="carousel-card" href="nlp-mortality.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=840&h=1080&fit=crop&auto=format" alt="Hospital ICU clinical setting" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">NLP · Clinical NLP</span>
+          <h3 class="card-title">Mortality Prediction from MIMIC-III Clinical Notes</h3>
+          <p class="card-desc">Bio_ClinicalBERT applied to 10,000 ICU discharge summaries to stratify patient risk — addressing a highly imbalanced 9.4% mortality dataset.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 3. CTR Prediction -->
+      <a class="carousel-card" href="ctr-prediction.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=840&h=1080&fit=crop&auto=format" alt="Data analytics dashboard" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Synthetic Data · CTR Modeling</span>
+          <h3 class="card-title">CTR Prediction via Synthetic Tabular Data · STATS C161</h3>
+          <p class="card-desc">Cross-domain user behavior pipeline using CTGAN and DistilGPT-2 for synthetic training data, evaluated via Train-on-Synthetic-Test-on-Real.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 4. LA Housing -->
+      <a class="carousel-card" href="la-housing.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=840&h=1080&fit=crop&auto=format" alt="Los Angeles houses" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Regression · Spatial Analysis</span>
+          <h3 class="card-title">LA Housing Market Analysis · Stats 140XP</h3>
+          <p class="card-desc">Two multiple linear regression models on 859 cleaned LA County listings, with EDA and spatial clustering of high-value properties.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 5. EV Charging -->
+      <a class="carousel-card" href="ev-charging.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=840&h=1080&fit=crop&auto=format" alt="Electric vehicle charging" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Forecasting · Neural Networks</span>
+          <h3 class="card-title">Norwegian EV Charging Load Prediction</h3>
+          <p class="card-desc">Forecasting residential EV demand from 6,878 charging sessions — ReLU Neural Network achieved MSE 118.9 vs. Linear Regression's 131.4.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 6. Obesity Prediction -->
+      <a class="carousel-card" href="obesity-prediction.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=840&h=1080&fit=crop&auto=format" alt="Health science data" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Classification · Kaggle</span>
+          <h3 class="card-title">Predicting Obesity Status · Stats 101C</h3>
+          <p class="card-desc">Full ML pipeline — EDA, multicollinearity handling, and classification model selection — for a Kaggle competition on obesity prediction.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 7. Exercise & Cognition -->
+      <a class="carousel-card" href="exercise-cognition.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=840&h=1080&fit=crop&auto=format" alt="Fitness and exercise" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Experimental Design · ANOVA</span>
+          <h3 class="card-title">Exercise Type &amp; Cognitive Performance · Stats 101B</h3>
+          <p class="card-desc">Factorial experiment on a virtual population — how strength, cardio, and yoga affect attention, memory, and IQ, moderated by caffeine and gender.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 8. DPOY Prediction -->
+      <a class="carousel-card" href="dpoy-prediction.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=840&h=1080&fit=crop&auto=format" alt="Basketball defense" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Sports Analytics · BSA</span>
+          <h3 class="card-title">NBA Defensive Player of the Year Prediction</h3>
+          <p class="card-desc">Lasso + PCA + XGBoost on 500+ player-seasons achieving 80% accuracy, identifying the advanced metrics that most predict DPOY candidacy.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 9. Shot Success -->
+      <a class="carousel-card" href="shot-success.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=840&h=1080&fit=crop&auto=format" alt="Basketball court overhead" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Sports Analytics · BSA</span>
+          <h3 class="card-title">NBA Shot Success Predictive Model</h3>
+          <p class="card-desc">CatBoost + Ward's hierarchical clustering on PCA-transformed player stats — 75% shot-success accuracy using player archetypes as a key feature.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 10. Uber Fare -->
+      <a class="carousel-card" href="uber-fare.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1499083097717-a156f85b0516?w=840&h=1080&fit=crop&auto=format" alt="City taxi ride at night" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Regression · Feature Engineering</span>
+          <h3 class="card-title">Uber Fare Prediction</h3>
+          <p class="card-desc">XGBRegressor with Haversine distance and temporal features achieving RMSE 1.814 — enabling precise ride fare estimation for dynamic pricing.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 11. Connect N -->
+      <a class="carousel-card" href="connect-n.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=840&h=1080&fit=crop&auto=format" alt="Board game strategy" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Systems Programming · Game AI</span>
+          <h3 class="card-title">Connect N Game with Minimax AI</h3>
+          <p class="card-desc">Generalized Connect-N engine in C++ with a minimax SmartPlayer and alpha-beta pruning — sub-10-second response time across configurable board sizes.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+      <!-- 12. Daily Bruin -->
+      <a class="carousel-card" href="daily-bruin.html">
+        <img class="card-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=840&h=1080&fit=crop&auto=format" alt="Newspaper journalism" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-category">Data Journalism · Daily Bruin</span>
+          <h3 class="card-title">Data Journalism at the Daily Bruin</h3>
+          <p class="card-desc">Published investigations into UCLA pest-control spending (12+ years of data) and Greek life academics — with interactive Chart.js visualizations embedded in the articles.</p>
+          <span class="card-cta">View Project</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Right Arrow -->
+    <button class="arrow-btn arrow-right" id="arrowRight" aria-label="Next">&#8594;</button>
+  </div>
+
+  <!-- Dot indicators -->
+  <div class="dots-row" id="dotsRow"></div>
+</div>
+
+<footer>
+  <p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p>
+</footer>
+
+<script>
+  const track    = document.getElementById('carouselTrack');
+  const dotsRow  = document.getElementById('dotsRow');
+  const arrowL   = document.getElementById('arrowLeft');
+  const arrowR   = document.getElementById('arrowRight');
+  const cards    = Array.from(track.querySelectorAll('.carousel-card'));
+  const total    = cards.length;
+  let   current  = 0;
+  const LEFT_TOLERANCE = 2;
+
+  /* Align carousel left edge with the Projects title text */
+  function alignTrack() {
+    const title = document.querySelector('.page-header .section-title');
+    if (!title) return;
+    const left = title.getBoundingClientRect().left;
+    track.style.paddingLeft = Math.max(20, left) + 'px';
+    track.style.scrollPaddingLeft = track.style.paddingLeft;
+    clampTrackLeft();
+  }
+  alignTrack();
+  window.addEventListener('resize', alignTrack);
+
+  function getTrackInset() {
+    return parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  }
+
+  function getMinScrollLeft() {
+    if (!cards.length) return 0;
+    return Math.max(0, cards[0].offsetLeft - getTrackInset());
+  }
+
+  function clampTrackLeft() {
+    const minLeft = getMinScrollLeft();
+    if (track.scrollLeft < minLeft - LEFT_TOLERANCE) {
+      track.scrollLeft = minLeft;
+    }
+  }
+
+  function setInitialPosition() {
+    const minLeft = getMinScrollLeft();
+    track.scrollLeft = minLeft;
+    current = 0;
+    updateDots(current);
+    updateArrows(current);
+  }
+
+  /* Build dot buttons */
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsRow.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsRow.querySelectorAll('.dot'));
+
+  function updateDots(idx) {
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  function updateArrows(idx) {
+    arrowL.disabled = idx === 0;
+    arrowR.disabled = idx === total - 1;
+  }
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, total - 1));
+    const card = cards[current];
+    const minLeft = getMinScrollLeft();
+    const target = Math.max(minLeft, card.offsetLeft - getTrackInset());
+    track.scrollTo({ left: target, behavior: 'smooth' });
+    updateDots(current);
+    updateArrows(current);
+  }
+
+  arrowL.addEventListener('click', () => goTo(current - 1));
+  arrowR.addEventListener('click', () => goTo(current + 1));
+
+  /* Sync dot/arrow state when user manually scrolls */
+  let scrollTimer;
+  track.addEventListener('scroll', () => {
+    clampTrackLeft();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const trackLeft  = track.getBoundingClientRect().left;
+      let closest = 0;
+      let minDist = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - trackLeft);
+        if (dist < minDist) { minDist = dist; closest = i; }
+      });
+      if (closest !== current) {
+        current = closest;
+        updateDots(current);
+        updateArrows(current);
+      }
+    }, 80);
+  });
+
+  /* Keyboard navigation */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  /* Init */
+  setInitialPosition();
+  window.addEventListener('load', () => {
+    alignTrack();
+    setInitialPosition();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      alignTrack();
+      setInitialPosition();
+    });
+  }
+</script>
+</body>
+</html>

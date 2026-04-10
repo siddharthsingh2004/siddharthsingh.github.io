@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Charging Load Prediction · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Deep Learning · Forecasting</p>
+    <h1 class="project-title">Norwegian Residential EV Charging Load Prediction</h1>
+    <p class="project-subtitle">Forecasting electric vehicle charging demand at the Risvollan Housing Cooperative in Trondheim, Norway, using 6,878 charging sessions merged with hourly traffic data — comparing a linear regression baseline against a ReLU Sequential Neural Network.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Author</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Dataset</p>
+        <p class="detail-value">Risvollan Housing Cooperative, Trondheim, Norway</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">2025</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">PyTorch</span>
+          <span class="detail-tag">Neural Network</span>
+          <span class="detail-tag">Time Series</span>
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">Pandas</span>
+          <span class="detail-tag">Matplotlib</span>
+          <span class="detail-tag">Linear Regression</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Documents</p>
+        <p class="detail-value"><a href="Data Analysis.pdf" target="_blank">Data Analysis Slides ↗</a></p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>As electric vehicle adoption accelerates, residential charging infrastructure faces increasing pressure to manage peak demand and grid stability. This project analyzed EV charging behavior at the Risvollan Housing Cooperative in Trondheim, Norway, using 6,878 charging sessions to build and compare predictive models for charging load forecasting.</p>
+          <p>The dataset was merged with hourly traffic data to capture external demand signals, and features including session timing, duration, user type, and traffic patterns were engineered for model training. The goal was to accurately forecast charging demand to support smarter grid planning and peak load management.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">6,878</div>
+            <div class="result-label">Charging sessions analyzed</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">118.9</div>
+            <div class="result-label">Neural network test MSE (kWh)</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">131.4</div>
+            <div class="result-label">Linear regression test MSE (kWh)</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">~9%</div>
+            <div class="result-label">MSE improvement over baseline</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Merged 6,878 EV charging session records with hourly traffic data from the Trondheim area to capture external demand context alongside session-level features.</li>
+          <li>Engineered features including plug-in timing (hour of day, day of week), session duration, user type, and traffic volume to characterize charging behavior patterns.</li>
+          <li>Built a heatmap of EV plug-in intensity by hour and weekday to identify temporal demand clusters and peak usage windows.</li>
+          <li>Implemented a baseline multiple linear regression model and compared it against a ReLU Sequential Neural Network built in PyTorch.</li>
+          <li>The neural network achieved a test MSE of 118.9 kWh vs. 131.4 kWh for linear regression — approximately a 9% improvement — with better generalization across peak demand periods.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Why This Matters</h2>
+        <div class="summary-text">
+          <p>Accurate EV charging load forecasts allow utility providers and housing cooperatives to proactively manage grid capacity, schedule off-peak incentives, and avoid costly infrastructure upgrades. As EV penetration rates grow in Scandinavian markets — among the highest in the world — tools like this become increasingly critical for residential energy planning.</p>
+        </div>
+      </section>
+
+      <section class="pdf-section">
+        <h2 class="section-heading">Data Analysis Slides</h2>
+        <div class="pdf-group">
+          <iframe class="pdf-embed" src="Data Analysis.pdf"></iframe>
+          <a class="pdf-fallback" href="Data Analysis.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA Housing Analysis · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Statistical Modeling · Stats 140XP</p>
+    <h1 class="project-title">Los Angeles Housing Market Analysis: Exploratory Data Analysis &amp; Multiple Linear Regression</h1>
+    <p class="project-subtitle">Analyzing 859 cleaned LA County property listings to identify which structural, market, and geographic features best explain housing price variation — and whether a log-transformed model improves predictive performance over a baseline linear regression.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Co-Author</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Team</p>
+        <p class="detail-value">Junhao Jia, Siddharth Singh, Uriel Santa Cruz, Jason Chung, Bosen Yang, Alton Law</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Course</p>
+        <p class="detail-value">Stats 140XP · UCLA</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Spring 2026 (March 2026)</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">R</span>
+          <span class="detail-tag">Linear Regression</span>
+          <span class="detail-tag">EDA</span>
+          <span class="detail-tag">Spatial Analysis</span>
+          <span class="detail-tag">ggplot2</span>
+          <span class="detail-tag">Data Cleaning</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Documents</p>
+        <p class="detail-value">
+          <a href="Final_Report_LA_Housing.pdf" target="_blank">Research Report ↗</a><br/>
+          <a href="Final_Pres_LA_Housing.pdf" target="_blank">Presentation ↗</a><br/>
+          <a href="Final_Poster_LA_Housing.pdf" target="_blank">Poster ↗</a>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>Housing prices in Los Angeles County reflect a complex interaction between physical property characteristics, neighborhood context, and geographic location. This project used a cleaned dataset of LA County property listings to investigate what structural, market, and geographic features most strongly explain housing price variation — and to evaluate whether a log transformation of price improves model fit and predictive accuracy.</p>
+          <p>The raw dataset initially contained 935 observations and 24 variables. After removing duplicates, implausible values, and observations with missing data in key variables, the final analytic sample contained 859 listings and 16 variables, split 80/20 into training (688) and test (171) sets.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">859</div>
+            <div class="result-label">Final cleaned property listings analyzed</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">2</div>
+            <div class="result-label">Regression models compared (raw vs. log price)</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">5</div>
+            <div class="result-label">Significant predictors identified</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">80/20</div>
+            <div class="result-label">Train/test split for model evaluation</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Conducted thorough EDA to examine missingness, skewness, and outliers — finding that raw listing price was strongly right-skewed, motivating consideration of a log-price model.</li>
+          <li>Derived a <code>house_age</code> variable from year-built data and included structural features (living area, bedrooms, bathrooms), market indicators (rent Zestimate, page views, favorites), and geographic coordinates as predictors.</li>
+          <li>Fit two multiple linear regression specifications: a baseline model with raw listing price, and a second model using log-transformed price as the response.</li>
+          <li>Evaluated both models on a held-out test set using RMSE, MAE, MAPE, and R² — finding the raw-price model outperformed the log-price alternative on all metrics.</li>
+          <li>Produced a spatial scatter plot of listings by latitude/longitude colored by price, revealing geographic clustering of high-value properties in specific LA regions.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Findings</h2>
+        <div class="summary-text">
+          <p>Living area, bathrooms, bedrooms, house age, and rent Zestimate were statistically significant predictors of listing price in the baseline model. Higher-priced listings clustered in specific geographic regions rather than being evenly distributed across the county, supporting the inclusion of latitude and longitude as model features.</p>
+          <p>Although the log transformation improved the shape of the price distribution, it did not improve held-out predictive performance in this analysis — the raw-price model achieved lower RMSE, MAE, and MAPE with a higher R². Future work could incorporate neighborhood-level variables and explore non-linear modeling approaches.</p>
+        </div>
+      </section>
+
+      <section class="pdf-section">
+        <h2 class="section-heading">Documents</h2>
+        <div class="pdf-group">
+          <p class="pdf-label">📄 Research Report</p>
+          <iframe class="pdf-embed" src="Final_Report_LA_Housing.pdf"></iframe>
+          <a class="pdf-fallback" href="Final_Report_LA_Housing.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+        <div class="pdf-group">
+          <p class="pdf-label">📊 Presentation</p>
+          <iframe class="pdf-embed" src="Final_Pres_LA_Housing.pdf"></iframe>
+          <a class="pdf-fallback" href="Final_Pres_LA_Housing.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+        <div class="pdf-group">
+          <p class="pdf-label">🖼 Poster</p>
+          <iframe class="pdf-embed" src="Final_Poster_LA_Housing.pdf"></iframe>
+          <a class="pdf-fallback" href="Final_Poster_LA_Housing.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

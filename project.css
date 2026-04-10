@@ -1,0 +1,292 @@
+/* =====================
+   DESIGN TOKENS
+===================== */
+:root {
+  --color-bg:        #fafafa;
+  --color-surface:   #ffffff;
+  --color-border:    #e8e8e8;
+  --color-text:      #1a1a1a;
+  --color-muted:     #666666;
+  --color-accent:    #2563eb;
+  --color-accent-bg: #eff6ff;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --radius: 10px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --transition: 0.18s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--color-accent); text-decoration: none; transition: opacity var(--transition); }
+a:hover { opacity: 0.75; }
+img { max-width: 100%; display: block; }
+
+/* =====================
+   NAV
+===================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,250,250,0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+.nav-back:hover { color: var(--color-text); opacity: 1; }
+.nav-logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* =====================
+   PAGE LAYOUT
+===================== */
+.page-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 48px 80px;
+}
+
+/* =====================
+   PROJECT HERO
+===================== */
+.project-hero {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+.project-category {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+.project-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.project-subtitle {
+  font-size: 16px;
+  color: var(--color-muted);
+  max-width: 680px;
+  line-height: 1.7;
+}
+
+/* =====================
+   CONTENT GRID
+===================== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* =====================
+   DETAILS SIDEBAR
+===================== */
+.details-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 76px;
+}
+.detail-group {
+  margin-bottom: 20px;
+}
+.detail-group:last-child { margin-bottom: 0; }
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-muted);
+  margin-bottom: 5px;
+}
+.detail-value {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.detail-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #374151;
+}
+.panel-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 20px 0;
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+.main-content section {
+  margin-bottom: 48px;
+  padding: 0;
+  border: none;
+}
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-accent-bg);
+}
+.summary-text p {
+  font-size: 15px;
+  color: var(--color-muted);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.summary-text p:last-child { margin-bottom: 0; }
+
+/* Results highlight */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 4px;
+}
+.result-card {
+  background: var(--color-accent-bg);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.result-number {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.result-label {
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+/* Bullet list */
+.content-bullets {
+  list-style: none;
+  padding: 0;
+}
+.content-bullets li {
+  font-size: 15px;
+  color: var(--color-muted);
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 8px;
+  line-height: 1.65;
+}
+.content-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* =====================
+   PDF EMBEDS
+===================== */
+.pdf-section { }
+.pdf-group { margin-bottom: 28px; }
+.pdf-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pdf-embed {
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.pdf-fallback {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-accent);
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 0;
+  text-align: center;
+  margin-top: 40px;
+}
+.footer-text { font-size: 13px; color: var(--color-muted); }
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .page-wrap { padding: 36px 20px 60px; }
+  .nav-inner { padding: 0 20px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .details-panel { position: static; }
+  .pdf-embed { height: 460px; }
+}

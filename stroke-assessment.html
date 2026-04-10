@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Stroke Assessment · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Research · UCLA Bionics Lab</p>
+    <h1 class="project-title">Automated Stroke Assessment &amp; Data Augmentation</h1>
+    <p class="project-subtitle">Developing deep learning pipelines to automate the Fugl-Meyer Assessment (FMA) for stroke patients using multimodal time-series sensor data and computer vision inputs — in collaboration with Dr. Seungmin Jung toward a research publication.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Research Assistant</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Organization</p>
+        <p class="detail-value">UCLA Bionics Lab</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Feb 2025 – Present</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Supervisor</p>
+        <p class="detail-value">Dr. Seungmin Jung</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">PyTorch</span>
+          <span class="detail-tag">CNN</span>
+          <span class="detail-tag">LSTM</span>
+          <span class="detail-tag">cGAN</span>
+          <span class="detail-tag">Autoencoder</span>
+          <span class="detail-tag">Transfer Learning</span>
+          <span class="detail-tag">K-Fold CV</span>
+          <span class="detail-tag">Python</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Documents</p>
+        <p class="detail-value"><a href="SRP-199_Report.pdf" target="_blank">SRP-199 Report ↗</a></p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>The Fugl-Meyer Assessment (FMA) is a standardized, clinician-administered test with 33 tasks used to evaluate motor function in stroke patients. Each task is scored 0–2 based on the patient's range of movement, and the cumulative score reflects the severity of sensorimotor impairment. Automating this process could significantly reduce the burden on clinicians and improve consistency of assessment at scale.</p>
+          <p>At UCLA's Bionics Lab, I work on developing deep learning models that can predict FMA scores from time-series movement data collected via sensors and computer vision during patient trials. The lab records 200-row time-series sequences per trial, capturing joint angles and coordinates as columns and time as rows, from both stroke survivors and healthy individuals mimicking various score levels.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">30%</div>
+            <div class="result-label">Improvement in pretrain testing accuracy</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">10K+</div>
+            <div class="result-label">Labeled multimodal training samples</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">4</div>
+            <div class="result-label">Data augmentation techniques implemented</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">7+</div>
+            <div class="result-label">Model architectures evaluated</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">My Contributions</h2>
+        <ul class="content-bullets">
+          <li>Trained and evaluated CNN, FC, LSTM, and combination architectures (LSTM_FC, CNN_LSTM, etc.) on FMA tasks 1–16 and 24 using healthy-subject data as a proxy for stroke patients.</li>
+          <li>Implemented four data augmentation strategies to grow the limited clinical dataset: jittering (Gaussian noise), time warping via interpolation, spline-based interpolation with noisy anchors, and class-conditional Conditional GAN (cGAN) generation.</li>
+          <li>Designed models capable of outputting both discrete (0/1/2) and continuous FMA scores for nuanced sensorimotor evaluation.</li>
+          <li>Restructured the data splitting strategy to prevent subject-level data leakage, ensuring trials from the same individual are never split across training and test sets — a critical requirement for clinical validity.</li>
+          <li>Built a K-fold cross-validation framework for pretrained models to optimize hyperparameter selection, improving pretrain testing accuracy by 30%.</li>
+          <li>Collaborating with Dr. Seungmin Jung on a research publication targeting automated stroke rehabilitation assessment.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Why This Matters</h2>
+        <div class="summary-text">
+          <p>Collecting labeled clinical data from stroke patients is expensive, time-consuming, and limited by ethical and logistical constraints. The FMA is typically performed in 30–60 minute sessions by trained therapists — making scalable, automated assessment a significant open problem in rehabilitation medicine.</p>
+          <p>By training on healthy-subject data with augmentation and using transfer learning to generalize to stroke patients, this project works toward a robust, generalizable model for eventual clinical deployment.</p>
+        </div>
+      </section>
+
+      <section class="pdf-section">
+        <h2 class="section-heading">SRP-199 Report</h2>
+        <div class="pdf-group">
+          <iframe class="pdf-embed" src="SRP-199_Report.pdf"></iframe>
+          <a class="pdf-fallback" href="SRP-199_Report.pdf" target="_blank">Open PDF in new tab ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

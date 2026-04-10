@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Mortality Prediction · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">NLP · COMM 129: NLP for Social Science</p>
+    <h1 class="project-title">Mortality Prediction &amp; Clinical Risk Stratification from MIMIC-III Clinical Summaries</h1>
+    <p class="project-subtitle">Using Bio_ClinicalBERT and NLP methods to extract prognostic signals from ICU discharge summaries, predict hospital mortality, and produce clinically interpretable low/medium/high risk tiers for early intervention.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Lead Author</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Collaborator</p>
+        <p class="detail-value">Jaskaran Multani</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Course</p>
+        <p class="detail-value">COMM 129: NLP for Social Science<br/>Professor Elisa Kreiss</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Winter 2026 (March 2026)</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">Bio_ClinicalBERT</span>
+          <span class="detail-tag">NLP</span>
+          <span class="detail-tag">MIMIC-III</span>
+          <span class="detail-tag">Transformers</span>
+          <span class="detail-tag">scikit-learn</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Documents</p>
+        <p class="detail-value">
+          <a href="NLP_Medical_Paper.pdf" target="_blank">Research Paper ↗</a><br/>
+          <a href="NLP_Medical_Poster.pdf" target="_blank">Poster ↗</a>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>Electronic health records contain rich unstructured text — physician summaries, nursing notes, and discharge reports — that often captures subtler indicators of patient deterioration than structured fields alone. This project investigates whether NLP applied to ICU discharge summaries can predict hospital mortality and support clinically interpretable risk stratification.</p>
+          <p>Using a preprocessed subset of the MIMIC-III critical care database (accessed via Kaggle), we focused on cleaned clinical text linked to binary hospital mortality labels. The dataset presented a significant class imbalance challenge: only about 9.4% of patients in the sampled cohort expired, meaning conventional accuracy metrics are insufficient to evaluate model performance meaningfully.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">10K</div>
+            <div class="result-label">ICU discharge summaries analyzed</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">9.4%</div>
+            <div class="result-label">Mortality rate — highly imbalanced dataset</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">3</div>
+            <div class="result-label">Risk tiers: Low / Medium / High</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">BERT</div>
+            <div class="result-label">Domain-specific clinical transformer used</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Sampled 10,000 records from the MIMIC-III critical care database, split into 8,000 training and 2,000 test examples, with binary hospital death labels as the prediction target.</li>
+          <li>Hypothesized that Bio_ClinicalBERT — a domain-specific transformer pretrained on clinical text — would better capture prognostic language patterns than general-purpose baselines (TF-IDF + Logistic Regression).</li>
+          <li>Evaluated models using AUC-ROC, precision-recall, and F1 rather than accuracy alone to account for the severe class imbalance (9.4% mortality).</li>
+          <li>Translated continuous model probability outputs into clinically interpretable low, medium, and high risk tiers to support downstream triage and preventive care — making the model more useful than a binary prediction alone.</li>
+          <li>Analyzed linguistic patterns in the discharge summaries of expired vs. surviving patients to identify the textual signals most predictive of deterioration.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Why This Matters</h2>
+        <div class="summary-text">
+          <p>Discharge summaries are written retrospectively at the end of hospitalization, giving them richer context than mid-stay notes. If the language patterns in these summaries can predict mortality, similar patterns observed earlier in care could flag high-risk patients before deterioration becomes critical.</p>
+          <p>Translating model outputs into interpretable risk tiers rather than binary labels makes the system actionable for clinicians who need to prioritize interventions and allocate resources — bridging the gap between predictive accuracy and clinical utility.</p>
+        </div>
+      </section>
+
+      <section class="pdf-section">
+        <h2 class="section-heading">Documents</h2>
+        <div class="pdf-group">
+          <p class="pdf-label">📄 Research Paper</p>
+          <iframe class="pdf-embed" src="NLP_Medical_Paper.pdf"></iframe>
+          <a class="pdf-fallback" href="NLP_Medical_Paper.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+        <div class="pdf-group">
+          <p class="pdf-label">🖼 Poster</p>
+          <iframe class="pdf-embed" src="NLP_Medical_Poster.pdf"></iframe>
+          <a class="pdf-fallback" href="NLP_Medical_Poster.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

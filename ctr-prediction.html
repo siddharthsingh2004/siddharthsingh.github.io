@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTR Prediction · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Machine Learning · STATS C161/261</p>
+    <h1 class="project-title">CTR Prediction via Cross-Domain User Behavior Modeling &amp; Synthetic Tabular Data</h1>
+    <p class="project-subtitle">A two-phase ML project: first integrating unsupervised and supervised learning for click-through rate prediction across ad and feed domains, then using CTGAN and DistilGPT-2 to generate synthetic training data evaluated on Utility, Fidelity, and Privacy.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Team Member</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Team</p>
+        <p class="detail-value">Kevin Nam, Siddharth Singh, Alia Shibly, Kumar Sundaram</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Course</p>
+        <p class="detail-value">STATS C161/261<br/>Advanced ML/AI</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Fall 2025 (Oct – Dec 2025)</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">CTGAN</span>
+          <span class="detail-tag">DistilGPT-2</span>
+          <span class="detail-tag">PCA</span>
+          <span class="detail-tag">Lasso</span>
+          <span class="detail-tag">Random Forest</span>
+          <span class="detail-tag">K-Fold CV</span>
+          <span class="detail-tag">scikit-learn</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Documents</p>
+        <p class="detail-value">
+          <a href="STATS C161_261 - Midterm Presentation.pdf" target="_blank">Midterm Slides ↗</a><br/>
+          <a href="STATS C161_261 Final Presentation.pdf" target="_blank">Final Slides ↗</a>
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>This project tackled click-through rate (CTR) prediction — a core problem in digital advertising where the goal is to predict whether a user will click on a given ad. It was completed in two major phases across the semester.</p>
+          <p>The midterm phase focused on cross-domain user behavior modeling: extracting user behavioral signals from a Feed domain and applying them to improve CTR prediction in an Ads domain. The final phase pivoted to synthetic data generation — asking whether high-quality synthetic tabular data could train classifiers that generalize to real ad data, using a Train on Synthetic, Test on Real (TSTR) strategy.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">TSTR</div>
+            <div class="result-label">Train on Synthetic, Test on Real strategy</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">2</div>
+            <div class="result-label">Synthetic generation methods: CTGAN + DistilGPT-2</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">3</div>
+            <div class="result-label">Evaluation pillars: Utility, Fidelity, Privacy</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">60/40</div>
+            <div class="result-label">Train/holdout split on Ads dataset</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Midterm: Cross-Domain Modeling</h2>
+        <ul class="content-bullets">
+          <li>Aggregated Feed domain interactions per user to build behavioral feature vectors capturing historical content engagement patterns.</li>
+          <li>Applied PCA to reduce dimensionality and capture key user behavior patterns from the Feed domain.</li>
+          <li>Trained a Logistic Regression model on Ads domain data incorporating PCA-derived Feed behavioral features alongside ad attributes.</li>
+          <li>Applied Lasso regularization for feature selection, and benchmarked against a Random Forest classifier.</li>
+          <li>Validated the full pipeline using K-fold cross-validation and evaluated via precision-recall plots and confusion matrices.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Final: Synthetic Tabular Data Generation</h2>
+        <ul class="content-bullets">
+          <li>Generated synthetic training data using two methods: CTGAN (to learn tabular feature distributions and interactions) and fine-tuned DistilGPT-2 (for token-based generation of realistic synthetic records).</li>
+          <li>Used real training data (60% split) to train generators, producing several hundred synthetic rows for each method.</li>
+          <li>Evaluated synthetic data quality on three pillars — Utility (do models trained on it perform well on real data?), Fidelity (how closely does it match the real distribution?), and Privacy (does it leak training examples?).</li>
+          <li>Trained classification models on synthetic data and compared their performance against classifiers trained on real data from the Ads domain.</li>
+        </ul>
+      </section>
+
+      <section class="pdf-section">
+        <h2 class="section-heading">Presentations</h2>
+        <div class="pdf-group">
+          <p class="pdf-label">📊 Midterm Presentation — Cross-Domain User Behavior Modeling</p>
+          <iframe class="pdf-embed" src="STATS C161_261 - Midterm Presentation.pdf"></iframe>
+          <a class="pdf-fallback" href="STATS C161_261 - Midterm Presentation.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+        <div class="pdf-group">
+          <p class="pdf-label">📊 Final Presentation — Synthetic Tabular Data</p>
+          <iframe class="pdf-embed" src="STATS C161_261 Final Presentation.pdf"></iframe>
+          <a class="pdf-fallback" href="STATS C161_261 Final Presentation.pdf" target="_blank">Open in new tab ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

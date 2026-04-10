@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA DPOY Prediction · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Sports Analytics · Bruin Sports Analytics</p>
+    <h1 class="project-title">NBA Defensive Player of the Year Prediction Model</h1>
+    <p class="project-subtitle">Applying Lasso Regression, PCA, and XGBoost to 500+ NBA player-seasons to predict Defensive Player of the Year award winners — identifying which advanced defensive metrics most strongly drive award outcomes.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Research Team Member</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Organization</p>
+        <p class="detail-value">Bruin Sports Analytics · UCLA</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Sep 2024 – Present</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">XGBoost</span>
+          <span class="detail-tag">Lasso Regression</span>
+          <span class="detail-tag">PCA</span>
+          <span class="detail-tag">Feature Selection</span>
+          <span class="detail-tag">scikit-learn</span>
+          <span class="detail-tag">Pandas</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>The NBA Defensive Player of the Year (DPOY) award is one of the most subjective honors in professional basketball — determined by media votes rather than a single objective metric. This project aimed to build a data-driven model to predict DPOY winners by identifying which combinations of advanced defensive statistics most strongly correlate with award outcomes.</p>
+          <p>Working within Bruin Sports Analytics at UCLA, I contributed to developing a predictive pipeline on a dataset of 500+ player-seasons, combining statistical modeling, feature engineering, and algorithm optimization.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">80%</div>
+            <div class="result-label">Model accuracy on DPOY prediction</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">500+</div>
+            <div class="result-label">NBA player-seasons in the dataset</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">3</div>
+            <div class="result-label">Core methods: Lasso, PCA, XGBoost</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Assembled a dataset of 500+ NBA player-seasons with advanced defensive metrics including Defensive Win Shares, DPOY vote shares, Defensive Rating, Blocks, Steals, Defensive Box Plus/Minus, and more.</li>
+          <li>Applied Lasso Regression for feature selection, shrinking coefficients of less-predictive metrics toward zero and isolating the most informative defensive statistics.</li>
+          <li>Used Principal Component Analysis (PCA) to reduce dimensionality among correlated defensive metrics and construct orthogonal components capturing the major axes of defensive performance variation.</li>
+          <li>Trained an XGBoost classifier on the selected features, tuning hyperparameters via cross-validation to achieve 80% prediction accuracy.</li>
+          <li>Interpreted model feature importances to identify which advanced defensive metrics — such as Defensive Win Shares and Defensive Rating — most strongly drive DPOY award outcomes.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Impact</h2>
+        <div class="summary-text">
+          <p>This work enables a data-driven approach to quantifying defensive impact in basketball — useful for front offices evaluating defensive contracts, media analysts previewing award races, and fans seeking objective insight beyond eye-test evaluations. By making DPOY prediction explainable through feature importance, the model also surfaces which defensive skills are most valued in the current era of the game.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

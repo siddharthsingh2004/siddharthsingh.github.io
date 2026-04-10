@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uber Fare Prediction · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Regression · Feature Engineering</p>
+    <h1 class="project-title">Uber Fare Prediction</h1>
+    <p class="project-subtitle">A feature-engineered XGBoost regression model that predicts Uber ride fare amounts with an RMSE of 1.814 — enabling more precise dynamic pricing by capturing pickup/dropoff geography, time-of-day effects, and passenger count.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Type</p>
+        <p class="detail-value">Personal / Coursework Project</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">2024–2025</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">XGBoost</span>
+          <span class="detail-tag">Feature Engineering</span>
+          <span class="detail-tag">Pandas</span>
+          <span class="detail-tag">scikit-learn</span>
+          <span class="detail-tag">Regression</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>Ride-hailing fare prediction is a classic regression problem with real business impact — accurate fare estimates improve rider trust, driver satisfaction, and platform revenue optimization. This project built an XGBRegressor model on Uber trip data, focusing heavily on feature engineering to extract meaningful predictors from raw GPS coordinates and timestamps.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">1.814</div>
+            <div class="result-label">RMSE on test set</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">XGB</div>
+            <div class="result-label">Gradient-boosted regressor</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Engineered distance features from raw pickup and dropoff coordinates using the Haversine formula to compute great-circle distance between points.</li>
+          <li>Extracted temporal features from timestamps — hour of day, day of week, month, and year — to capture time-of-day surges and seasonal demand patterns.</li>
+          <li>Removed outliers in fare amount and geographic coordinates (trips clearly outside NYC bounds or with implausible fares) to improve model stability.</li>
+          <li>Trained an XGBRegressor with hyperparameter tuning, achieving an RMSE of 1.814 on the held-out test set.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>

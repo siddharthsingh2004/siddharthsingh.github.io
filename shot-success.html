@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Shot Success Model · Siddharth Singh</title>
+  <link rel="stylesheet" href="project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <span class="nav-logo">Siddharth Singh</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="project-hero">
+    <p class="project-category">Sports Analytics · Bruin Sports Analytics</p>
+    <h1 class="project-title">NBA Shot Success Predictive Model</h1>
+    <p class="project-subtitle">Engineering a shot-success prediction model using CatBoost and Ward's hierarchical clustering on PCA-transformed data — leveraging NBA player archetypes to provide data-driven insights for coaching staff and player development teams.</p>
+  </div>
+
+  <div class="content-grid">
+    <aside class="details-panel">
+      <div class="detail-group">
+        <p class="detail-label">Role</p>
+        <p class="detail-value">Research Team Member</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Organization</p>
+        <p class="detail-value">Bruin Sports Analytics · UCLA</p>
+      </div>
+      <div class="detail-group">
+        <p class="detail-label">Timeline</p>
+        <p class="detail-value">Sep 2024 – Present</p>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="detail-group">
+        <p class="detail-label">Tools &amp; Technologies</p>
+        <div class="detail-tags">
+          <span class="detail-tag">Python</span>
+          <span class="detail-tag">CatBoost</span>
+          <span class="detail-tag">Ward's Clustering</span>
+          <span class="detail-tag">PCA</span>
+          <span class="detail-tag">Hierarchical Clustering</span>
+          <span class="detail-tag">scikit-learn</span>
+          <span class="detail-tag">Pandas</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2 class="section-heading">Overview</h2>
+        <div class="summary-text">
+          <p>Predicting shot success in the NBA requires understanding not just the shot itself — location, distance, shot type — but also the player archetype taking it. A mid-range pull-up by an elite scorer is a fundamentally different shot than the same attempt by a traditional big man. This project built a shot-success model that incorporates player archetypes derived from clustering as a key feature.</p>
+          <p>The pipeline combined dimensionality reduction (PCA), unsupervised clustering (Ward's hierarchical method), and gradient boosting (CatBoost) to achieve 75% prediction accuracy while producing insights actionable for coaching staffs and player development teams.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Key Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-number">75%</div>
+            <div class="result-label">Shot success prediction accuracy</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">PCA</div>
+            <div class="result-label">Dimensionality reduction on player stats</div>
+          </div>
+          <div class="result-card">
+            <div class="result-number">Ward's</div>
+            <div class="result-label">Hierarchical clustering for player archetypes</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Approach</h2>
+        <ul class="content-bullets">
+          <li>Applied PCA to a high-dimensional set of NBA player statistics to reduce dimensionality and extract orthogonal components representing the primary axes of player performance variation.</li>
+          <li>Used Ward's Method hierarchical clustering on PCA-transformed player data to derive meaningful NBA player archetypes (e.g., perimeter shooters, paint scorers, playmakers).</li>
+          <li>Incorporated cluster membership as a categorical feature in the shot-success model, capturing how a player's archetype influences shot outcomes beyond raw shot-level variables.</li>
+          <li>Trained a CatBoost gradient-boosted classifier on shot-level data enriched with player archetype features, achieving 75% accuracy in predicting shot success.</li>
+          <li>Delivered actionable insights on which shot types and court locations are most efficient for different player archetypes — directly applicable to offensive play design and player development programs.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer><p class="footer-text">Siddharth Singh · <a href="index.html">Back to portfolio</a></p></footer>
+</body>
+</html>
